@@ -378,9 +378,10 @@ export default class EasyUI5Generator extends Generator {
 			}
 		}
 
-		// retrieve the available repositories (if no generator is specified specified directly)
-		let availGenerators;
-		if (!generator) {
+		// helper to retrieve the available generators (embedded, local, bestofui5.org or GitHub);
+		// returns undefined in case of errors (which are logged already)
+		const lookupAvailableGenerators = async () => {
+			let availGenerators;
 			// lookup the non-installed embedded generator(s)
 			const generatorsToBeInstalled = glob
 				.sync(`${path.join(__dirname, "../../plugins")}/generator-*.zip`)
@@ -478,6 +479,16 @@ export default class EasyUI5Generator extends Generator {
 						}
 					}
 				}
+			}
+			return availGenerators;
+		};
+
+		// retrieve the available repositories (if no generator is specified directly)
+		let availGenerators;
+		if (!generator) {
+			availGenerators = await lookupAvailableGenerators();
+			if (!availGenerators) {
+				return;
 			}
 		}
 
@@ -632,6 +643,10 @@ export default class EasyUI5Generator extends Generator {
 
 				// method to resolve nested generators (only once!)
 				const resolved = [];
+				// the available generators are not yet known when the generator was specified
+				// directly (e.g. via ${owner}/${repo} syntax) => lookup lazily (only once!)
+				let availGeneratorsPromise;
+				const getAvailGenerators = () => (availGeneratorsPromise ??= Promise.resolve(availGenerators ?? lookupAvailableGenerators()));
 				const resolveNestedGenerator = async (generatorToResolve) => {
 					const constructor = await env.get(generatorToResolve);
 					await Promise.all(
@@ -639,9 +654,15 @@ export default class EasyUI5Generator extends Generator {
 							const theNestedGenerator = deriveGenerator(nestedGenerator);
 							if (resolved.indexOf(theNestedGenerator) === -1) {
 								resolved.push(theNestedGenerator);
-								const nestedGeneratorInfo = availGenerators.find((repo) => repo.subGeneratorName === theNestedGenerator);
+								const nestedGeneratorInfo = (await getAvailGenerators())?.find((repo) => repo.subGeneratorName === theNestedGenerator);
+								if (!nestedGeneratorInfo) {
+									this.logger.warn(`The nested generator "${theNestedGenerator}" was not found! Ignoring execution...`);
+									return;
+								}
 								const nestedGeneratorPath = path.join(pluginsHome, nestedGeneratorInfo.pluginPath || nestedGeneratorInfo.name);
-								await this._installGenerator({ octokit, generator: nestedGeneratorInfo, generatorPath: nestedGeneratorPath });
+								if (!this.options.offline) {
+									await this._installGenerator({ octokit, generator: nestedGeneratorInfo, generatorPath: nestedGeneratorPath });
+								}
 								const nestedGens = await this._getGeneratorMetadata({ env, generatorPath: nestedGeneratorPath });
 								const subcommand = deriveSubcommand(nestedGenerator, "");
 								const theNestedGen = nestedGens.filter((nested) => {

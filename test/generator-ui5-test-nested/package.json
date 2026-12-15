@@ -1,0 +1,15 @@
+{
+  "name": "generator-ui5-test-nested",
+  "private": true,
+  "module": "generators/app/index.js",
+  "type": "module",
+  "keywords": [
+    "yeoman-generator"
+  ],
+  "files": [
+    "generators"
+  ],
+  "dependencies": {
+    "yeoman-generator": "^8.2.2"
+  }
+}
