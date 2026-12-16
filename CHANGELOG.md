@@ -1,5 +1,13 @@
 ## <small>3.9.1 (2025-12-29)</small>
 
+## 3.11.1
+
+### Patch Changes
+
+- [#211](https://github.com/ui5-community/generator-easy-ui5/pull/211) [`bb04ecf`](https://github.com/ui5-community/generator-easy-ui5/commit/bb04ecfc619156434b29517293d24bac0a70fa8d) Thanks [@akudev](https://github.com/akudev)! - Update `adm-zip` to 0.6.1 and the npm overrides for `tar`, `simple-git`, `js-yaml` and `serialize-javascript` to fix high and critical security advisories reported by `npm audit`.
+
+- [#210](https://github.com/ui5-community/generator-easy-ui5/pull/210) [`e8c4d90`](https://github.com/ui5-community/generator-easy-ui5/commit/e8c4d90aeecddac45abf312b4c2a1b68e72e2323) Thanks [@akudev](https://github.com/akudev)! - Fix the "Cannot read properties of undefined (reading 'find')" crash when a generator specified via `owner/repo` syntax (e.g. `yo easy-ui5 SAP-samples/ui5-typescript-tutorial`) declares nested generators. The available generators are now looked up lazily to resolve them, missing nested generators are skipped with a warning, and nested generators are no longer downloaded in offline mode.
+
 ## 3.11.0
 
 ### Minor Changes
