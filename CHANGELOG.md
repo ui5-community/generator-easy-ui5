@@ -1,5 +1,11 @@
 ## <small>3.9.1 (2025-12-29)</small>
 
+## 3.11.2
+
+### Patch Changes
+
+- [#213](https://github.com/ui5-community/generator-easy-ui5/pull/213) [`0177385`](https://github.com/ui5-community/generator-easy-ui5/commit/01773854bdf8504ac8517a0d54e987b9e9254ec1) Thanks [@akudev](https://github.com/akudev)! - Do not fail the generator when the git repository cannot be initialized or the initial commit cannot be created (e.g. git not installed or no git user identity configured); log a warning with instructions instead.
+
 ## 3.11.1
 
 ### Patch Changes
