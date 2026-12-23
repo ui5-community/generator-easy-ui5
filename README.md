@@ -32,7 +32,7 @@ The purpose of the (preinstalled) `project generator` is to guide you on your fi
 
 ## Requirements
 
-- Get [Node.js](https://nodejs.org/en/download/) (:warning: **version 22.13 or higher**).
+- Get [Node.js](https://nodejs.org/en/download/) (:warning: **version 22.22.2+, 24.15+ or 26+**; Node.js 23 and 25 are not supported).
 
 ## Download and Installation
 

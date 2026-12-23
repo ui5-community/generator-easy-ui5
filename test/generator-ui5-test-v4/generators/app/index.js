@@ -1,7 +1,7 @@
 import Generator from "yeoman-generator";
 import path from "path";
 import yosay from "yosay";
-import { glob } from "glob";
+import glob from "glob"; // glob 7 (CommonJS) has no named export
 import url from "url";
 
 const __dirname = url.fileURLToPath(new URL(".", import.meta.url));
