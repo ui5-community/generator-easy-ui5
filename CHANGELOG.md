@@ -1,5 +1,19 @@
 ## <small>3.9.1 (2025-12-29)</small>
 
+## 4.0.0
+
+### Major Changes
+
+- [#215](https://github.com/ui5-community/generator-easy-ui5/pull/215) [`44c8862`](https://github.com/ui5-community/generator-easy-ui5/commit/44c8862d2a54603ee95aa9cf428b2f6405da9543) Thanks [@akudev](https://github.com/akudev)! - Upgrade to yeoman-generator 10 and yeoman-environment 8, and update all dependencies
+
+  **Breaking:** the minimum supported Node.js version is now `^22.22.2 || ^24.15.0 || >=26.0.0` (previously `>=22.13`), as required by yeoman-environment 8. Node.js 23 and 25 are no longer supported.
+
+  Plugin generators don't need to change: they keep their own yeoman-generator version and still run in the new environment. The test matrix now installs each fixture's own yeoman-generator (majors 4, 5, 6, 7, 8 and the new 10) instead of resolving the one of easy-ui5 itself.
+
+### Patch Changes
+
+- [#213](https://github.com/ui5-community/generator-easy-ui5/pull/213) [`0177385`](https://github.com/ui5-community/generator-easy-ui5/commit/01773854bdf8504ac8517a0d54e987b9e9254ec1) Thanks [@akudev](https://github.com/akudev)! - Do not fail the generator when the git repository cannot be initialized or the initial commit cannot be created (e.g. git not installed or no git user identity configured); log a warning with instructions instead.
+
 ## 3.11.1
 
 ### Patch Changes
